@@ -1,0 +1,160 @@
+# User profile and job search preferences
+
+# Target job roles
+target_roles:
+  - "Junior Backend Developer"
+  - "Software Engineer"
+  - "Junior Software Engineer"
+  - "Embedded Software Engineer"
+  - "Junior Embedded Developer"
+  - "IoT Developer"
+  - "QA Automation Engineer"
+  - "DevOps Intern"
+  - "Junior DevOps Engineer"
+  - "C# Developer"
+  - ".NET Developer"
+
+# Allowed locations (case-insensitive matching)
+# Note: Use simple formats to avoid JobSpy issues
+locations:
+  - "Remote"
+  - "Tel Aviv, Israel"
+  - "Israel"
+
+# Remote preferences
+remote:
+  allow_remote: true
+  allow_hybrid: true
+  allow_onsite: true
+
+# Must-have keywords (all should be present for high score)
+must_have_keywords:
+  - "C++"
+  - "C#"
+  - ".NET"
+  - "SQL"
+  - "REST"
+  - "API"
+  - "Embedded"
+
+# Nice-to-have keywords (boost score)
+nice_to_have_keywords:
+  - "ASP.NET"
+  - "ASP.NET MVC"
+  - "PostgreSQL"
+  - "SQLite"
+  - "Oracle"
+  - "Docker"
+  - "Jenkins"
+  - "CI/CD"
+  - "Git"
+  - "GitHub"
+  - "Linux"
+  - "Ubuntu"
+  - "Python"
+  - "Embedded"
+  - "ESP32"
+  - "Microcontroller"
+  - "IMU"
+  - "I2C"
+  - "Wearables"
+  - "Real-time"
+  - "TCP"
+  - "UDP"
+  - "Networking"
+  - "Unit Testing"
+  - "TDD"
+  - "Integration Testing"
+  - "Agile"
+  - "Scrum"
+  - "Jira"
+  - "IoT"
+
+# Hard exclusion keywords (automatic filter out)
+exclude_keywords:
+  - "Senior"
+  - "Lead"
+  - "Manager"
+  - "Director"
+  - "Chief"
+  - "VP"
+  - "Head of"
+
+# Experience level filters
+experience:
+  min_years: 0
+  max_years: 2
+  # Patterns that indicate too much experience required
+  exclude_patterns:
+    - "5+ years"
+    - "7+ years"
+    - "10+ years"
+    - "5-7 years"
+    - "senior level"
+    - "extensive experience"
+    - "expert level"
+
+# Scoring thresholds
+scoring:
+  min_score_to_show: 60        # Don't show jobs below this score
+  min_score_for_auto_resume: 80  # Auto-suggest resume generation above this
+
+# Job fetching configuration
+fetch:
+sources: ["indeed", "linkedin", "glassdoor"]
+  
+  results_wanted: 100           # Total jobs to fetch per run
+  results_per_source: 50        # Per source limit
+  
+  cadence_days: 5               # How often to run (documentation only)
+  
+  search_terms:
+    - "backend developer"
+    - "software engineer"
+    - "python developer"
+    - "iot developer"
+    - "iot software engineer"
+    - "embedded software engineer"
+
+  
+  # Additional filters
+  job_type:
+    - "fulltime"
+    - "parttime"
+    - "internship"
+  
+  hours_old: 168                # Only jobs from last week (168 hours = 7 days)
+  distance: 50                  # Distance in miles for location-based search
+  
+  # Remote work preferences
+  is_remote: false              # Set to true to only show remote jobs
+  
+  # LinkedIn specific (slower but more details)
+  linkedin_fetch_description: false  # Set to true for full job descriptions
+
+# Resume tailoring preferences
+resume:
+  # How many bullet points to keep per role (max)
+  max_bullets_per_role: 5
+  
+  # How many projects to include (max)
+  max_projects: 4
+  
+  # Whether to reorder sections based on job relevance
+  reorder_sections: true
+  
+  # Skills section strategy: 'all', 'matched', 'prioritize_matched'
+  skills_strategy: "prioritize_matched"
+
+# Gemini API settings (only used if SCORING_MODE=hybrid in .env)
+gemini:
+  model: "gemini-2.0-flash-exp"   # or "gemini-1.5-flash"
+  temperature: 0.1                 # Low temperature for consistency
+  top_k_for_deep_analysis: 20      # How many top jobs to send to Gemini
+  
+  # Safety: Gemini should validate resume honesty
+  validate_resume_honesty: true
+  
+  # Rate limiting (to stay in free tier)
+  requests_per_minute: 10
+  max_tokens_per_day: 50000
