@@ -101,7 +101,7 @@ scoring:
 
 # Job fetching configuration
 fetch:
-sources: ["indeed", "linkedin", "glassdoor"]
+  sources: ["indeed", "linkedin", "glassdoor"]
   
   results_wanted: 100           # Total jobs to fetch per run
   results_per_source: 50        # Per source limit

@@ -56,8 +56,6 @@ def fetch_jobs(args):
         # Check if mock mode requested
         if args.mock:
             logger.info("🎭 MOCK MODE ENABLED - Using sample data")
-            from collectors.mock_collector import enable_mock_mode
-            enable_mock_mode()
         
         # Load configuration
         config = load_config()
@@ -96,7 +94,26 @@ def fetch_jobs(args):
             sources = config['fetch']['sources']
             run_logger.log_progress(f"Initializing collectors for sources: {sources}")
             
-            collector = MultiSourceCollector(sources=sources)
+            if args.mock:
+                        from collectors.mock_collector import MockCollector
+                        
+                        class MockMultiCollector:
+                            def __init__(self, sources):
+                                self.sources = sources
+                                self._collectors = [MockCollector(s) for s in sources]
+                            def get_available_sources(self):
+                                return self.sources
+                            def fetch_jobs(self, config):
+                                from collectors.mock_collector import MockCollector
+                                all_jobs = []
+                                for c in self._collectors:
+                                    all_jobs.extend(c.fetch_jobs(config))
+                                return all_jobs
+
+                        collector = MockMultiCollector(sources=sources)
+            else:
+                collector = MultiSourceCollector(sources=sources)
+            
             available_sources = collector.get_available_sources()
             
             if not available_sources:
@@ -135,11 +152,12 @@ def fetch_jobs(args):
                     len(job_postings)
                 )
                 
-                # Check if job already exists
+                job_dict = job_posting.to_dict()
+                job_dict.pop('url', None)  
                 job, created = db.get_or_create_job(
                     session,
                     url=job_posting.url,
-                    **job_posting.to_dict(),
+                    **job_dict,
                     first_seen_run_id=run_id
                 )
                 

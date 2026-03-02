@@ -22,23 +22,20 @@ class JobSpyCollector(BaseCollector):
         'google': 'google'
     }
     
-    def __init__(self, source_name: str = 'indeed'):
-        """Initialize JobSpy collector.
-        
-        Args:
-            source_name: Job source name ('indeed', 'linkedin', 'glassdoor', 'google')
-        """
+    def __init__(self, source_name):
         super().__init__(source_name)
-        self._jobspy_available = self._check_jobspy_available()
-    
+        self._jobspy_available = None  # lazy — not checked yet
+
     def _check_jobspy_available(self) -> bool:
-        """Check if JobSpy library is available."""
-        try:
-            import jobspy
-            return True
-        except ImportError:
-            logger.warning(f"python-jobspy not installed. Install with: pip install python-jobspy")
-            return False
+        """Check if JobSpy library is available (lazy, called only when needed)."""
+        if self._jobspy_available is None:
+            try:
+                from jobspy import scrape_jobs  # noqa - just checking availability
+                self._jobspy_available = True
+            except ImportError:
+                self._jobspy_available = False
+                logger.warning("python-jobspy not installed. Install with: pip install python-jobspy")
+        return self._jobspy_available
     
     def is_available(self) -> bool:
         """Check if JobSpy is available."""
